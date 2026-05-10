@@ -31,7 +31,7 @@ public class StreamingService {
     @Value("${aws.s3.bucket-name}")
     private String bucketName;
 
-    @Value("${aws.s3.presignedUrlExpiry}")
+    @Value("${aws.s3.presigned-url-expiry:60}")
     private long presignedUrlExpiry;
 
     private final static String STREAMING_URL_CACHE_PREFIX = "streaming:url:";

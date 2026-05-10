@@ -38,8 +38,7 @@ public class EncodingService {
     private String basePath;
 
 
-    private static final String VIDEO_ENCODED_TOPIC = "video_encoded";
-
+    private static final String VIDEO_ENCODED_TOPIC = "video.encoded";
     //video qualities to encode
     //format: resolution,bitrate,height
 
@@ -130,7 +129,7 @@ public class EncodingService {
             }
 
         } catch (IOException e) {
-        log.warn("Failed to cleanup temp files");
+            log.warn("Failed to cleanup temp files");
         }
 
 
@@ -215,8 +214,9 @@ public class EncodingService {
                 "-f", "hls",                                // output format HLS
                 playlistPath                                // output playlist
         );
-        ProcessBuilder processBuilder = new ProcessBuilder();
+        ProcessBuilder processBuilder = new ProcessBuilder(command);
         processBuilder.redirectErrorStream(true);
+        processBuilder.inheritIO();
         Process process = processBuilder.start();
         int exitCode = process.waitFor();
         if (exitCode != 0) {

@@ -20,11 +20,11 @@ server:
   port: 8082
 
 aws:
-  access-key: ${AWS_ACCESS_KEY:your-access-key}
-  secret-key: ${AWS_SECRET_KEY:your-secret-key}
-  region: ${AWS_REGION:ap-south-1}
+  access-key: ${AWS_ACCESS_KEY:}
+  secret-key: ${AWS_SECRET_KEY:}
+  region: ${AWS_REGION:}
   s3:
-    bucket-name: ${AWS_BUCKET_NAME:abcdBucket}
+    bucket-name: ${AWS_BUCKET_NAME:}
 
 management:
   endpoints:

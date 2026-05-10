@@ -9,16 +9,9 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
-        spring:
-          json:
-            trusted:
-              packages: "*"
-            use:
-              type:
-                headers: false
-            value:
-              default:
-                type: com.netflix.encodingservice.event.VideoUploadedEvent
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.netflix.encodingservice.event.VideoUploadedEvent
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -26,21 +19,21 @@ spring:
 server:
   port: 8083
 
-  aws:
-    access-key: ${AWS_ACCESS_KEY:your-access-key}
-    secret-key: ${AWS_SECRET_KEY:your-secret-key}
-    region: ${AWS_REGION:ap-south-1}
-    s3:
-      bucket-name: ${AWS_BUCKET_NAME:abcdbucket}
+aws:
+  access-key: ${AWS_ACCESS_KEY:}
+  secret-key: ${AWS_SECRET_KEY:}
+  region: ${AWS_REGION:}
+  s3:
+    bucket-name: ${AWS_BUCKET_NAME:}
 
-  ffmpeg:
-    path: ${FFMPEG_PATH:ffmpeg}
+ffmpeg:
+  path: ${FFMPEG_PATH:}
 
-  encoding:
-    base-path: ${TEMP_DIR:/tmp/encoding}
+encoding:
+  base-path: ${TEMP_DIR:}
 
-  management:
-    endpoints:
-      web:
-        exposure:
-          include: health,info
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

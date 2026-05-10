@@ -7,31 +7,32 @@ spring:
       port: 6379
   kafka:
     bootstrap-servers: localhost:9092
-    group-id: streaming-service-group
-    auto-offset-reset: earliest
-    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-    properties:
-      spring:
-        json:
-          trusted:
-            packages: "*"
-          use:
-            type:
-              headers: false
-          value:
-            default:
-              type: com.netflix.streamingservice.event.VideoEncodedEvent
+    consumer:
+      group-id: streaming-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "*"
+            use:
+              type:
+                headers: false
+            value:
+              default:
+                type: com.netflix.streamingservice.event.VideoEncodedEvent
 
 server:
   port: 8084
 
 aws:
-  access-key: ${AWS_ACCESS_KEY:your-access-key}
-  secret-key: ${AWS_SECRET_KEY:your-secret-key}
-  region: ${AWS_REGION:ap-south-1}
+  access-key: ${AWS_ACCESS_KEY:...}
+  secret-key: ${AWS_SECRET_KEY:...}
+  region: ${AWS_REGION:}
   s3:
-    bucket-name: ${AWS_BUCKET_NAME:netflix-streaming-videos}
+    bucket-name: ${AWS_BUCKET_NAME:}
     presigned-url-expiry: 60
 
 management:
